@@ -1,0 +1,431 @@
+
+/* General Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+}
+
+/* Header */
+header {
+  background: #333;
+  color: #060606;
+  padding: 1rem;
+  text-align: center;
+}
+
+header h1 {
+  margin-bottom: 0.5rem;
+}
+
+nav ul {
+  list-style: none;
+  color: #000000;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+nav a {
+  color: #000000;
+  text-decoration: none;
+}
+
+/* About Section */
+
+
+.profile-photo {
+  max-width: 200px;
+  width: 100%;
+  border-radius: 50%;
+}
+/* Highlighted Section Styles */
+#skills, #campus, #preview, #contact, #about {
+  background: linear-gradient(120deg, #fff 70%, #ffd70022 100%);
+  border-radius: 20px;
+  box-shadow: 0 4px 24px rgba(45,62,80,0.08);
+  padding: 2rem 1.5rem;
+  margin: 2.2rem auto;
+  max-width: 950px;
+  position: relative;
+  overflow: hidden;
+}
+
+#skills::before,
+#campus::before,
+#preview::before,
+#contact::before {
+  content: "";
+  position: absolute;
+  top: -30px;
+  right: -30px;
+  width: 90px;
+  height: 90px;
+  background: rgba(255,215,0,0.13);
+  border-radius: 50%;
+  z-index: 0;
+}
+
+#skills h2, #campus h2, #preview h2, #contact h2, #about h2 {
+  color: #ff00c8;
+  font-size: 2rem;
+  margin-bottom: 1.1rem;
+  letter-spacing: 1px;
+  position: relative;
+  z-index: 1;
+}
+
+#skills ul, .skills-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  z-index: 1;
+}
+
+.skills-list li {
+  background: #ff00c8;
+  color: #2d3e50;
+  padding: 0.6rem 1.2rem;
+  border-radius: 12px;
+  font-weight: bold;
+  font-size: 1.08rem;
+  box-shadow: 0 2px 8px #ffd70033;
+  transition: background 0.2s, color 0.2s;
+}
+
+.skills-list li:hover {
+  background: #2d3e50;
+  color: #ffffff;
+}
+
+.campus-cards {
+  z-index: 1;
+  position: relative;
+}
+
+.campus-card {
+  background: #fff;
+  border: 2px solid   #ff00c8;
+  border-radius: 14px;
+  box-shadow: 0 2px 10px #ffd70022;
+  padding: 1rem 1.2rem;
+  margin-bottom: 1.2rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  transition: box-shadow 0.2s, border 0.2s;
+  position: relative;
+}
+
+.campus-card:hover {
+  box-shadow: 0 6px 24px #ffd70055;
+  border-color: #2d3e50;
+}
+
+.campus-icon {
+  font-size: 2rem;
+  margin-right: 0.5rem;
+  flex-shrink: 0;
+}
+
+.gallery-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.2rem;
+  justify-content: center;
+  z-index: 1;
+  position: relative;
+}
+
+.gallery-img {
+  border-radius: 14px;
+  box-shadow: 0 2px 12px #ffd70022;
+  border: 2px solid #ff00c8;
+  transition: transform 0.2s, box-shadow 0.2s;
+  background: #fff;
+}
+
+.gallery-img:hover {
+  transform: scale(1.04) rotate(-2deg);
+  box-shadow: 0 8px 32px #ffd70055;
+  border-color: #2d3e50;
+}
+
+#contact > div {
+  z-index: 1;
+  position: relative;
+}
+
+#contact a {
+  color: #2d3e50;
+  font-weight: bold;
+  text-decoration: underline;
+  transition: color 0.2s;
+}
+
+#contact a:hover {
+  color: #ffd700;
+}
+
+@media (max-width: 900px) {
+  #skills, #campus, #preview, #contact {
+    padding: 1.2rem 0.5rem;
+  }
+  .gallery-img {
+    width: 100% !important;
+    height: auto !important;
+    max-width: 320px;
+  }
+}
+
+footer {
+  background: #333;
+  color: #fff;
+  text-align: center;
+  padding: 1rem;
+  margin-top: 2rem;
+}
+
+/* Mobile Responsive Fix */
+@media (max-width: 768px) {
+  .about-section {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .profile-photo {
+    margin-bottom: 1rem;
+  }
+
+  nav ul {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+}
+.sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 220px;
+    height: 100%;
+    background: #2d3e50;
+    color: #fff;
+    padding: 2rem 1rem;
+    box-shadow: 2px 0 8px rgba(0,0,0,0.07);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 100;
+}
+.sidebar-profile {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+.sidebar-img {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    border: 3px solid #fff;
+    margin-bottom: 0.5rem;
+}
+.sidebar nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+.sidebar nav ul li {
+    margin: 1rem 0;
+}
+.sidebar nav ul li a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+.sidebar nav ul li a:hover {
+    color: #ffd700;
+}
+body {
+    margin-left: 220px; /* Para dili matabunan ang sidebar content */
+}
+@media (max-width: 700px) {
+    .sidebar {
+        left: -250px;
+        transition: left 0.3s;
+    }
+    .sidebar.open {
+        left: 0;
+    }
+    .sidebar-toggle {
+        display: block;
+    }
+    body {
+        margin-left: 0;
+    }
+}	
+/* Sidebar menu with left border line design */
+.sidebar-menu {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    width: 100%;
+    border-left: 3px solid #ffd700; /* gold line on the left */
+}
+
+.sidebar-menu li {
+    margin: 1.2rem 0;
+    position: relative;
+}
+
+.sidebar-menu li a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.6rem 1rem 0.6rem 1.5rem; /* extra left padding for line */
+    border-radius: 12px 0 0 12px;
+    transition: background 0.2s, color 0.2s, transform 0.15s;
+    position: relative;
+}
+
+.sidebar-menu li a:hover {
+    background: #ff00c8;
+    color: #2d3e50;
+    transform: translateX(8px) scale(1.05);
+}
+
+/* Optional: highlight active menu item */
+.sidebar-menu li a.active,
+.sidebar-menu li a:focus {
+    background: #ff00c8;
+    color: #2d3e50;
+}
+/* Sidebar Toggle Button */
+.sidebar-toggle {
+    display: none;
+    position: fixed;
+    top: 18px;
+    left: 18px;
+    z-index: 200;
+    background: #ff00c8;
+    color: #2d3e50;
+    border: none;
+    font-size: 2rem;
+    border-radius: 8px;
+    padding: 0.3rem 0.8rem;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.10);
+}
+
+/* Sidebar Styles */
+.sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 220px;
+    height: 100%;
+    background: #2d3e50;
+    color: #fff;
+    padding: 2rem 1rem;
+    box-shadow: 2px 0 8px rgba(0,0,0,0.07);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 100;
+    transition: left 0.3s;
+}
+.sidebar-profile {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+.sidebar-img {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    border: 3px solid #000000;
+    margin-bottom: 0.5rem;
+}
+.sidebar-menu {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    width: 100%;
+    border-left: 3px solid #ff00c8;
+}
+.sidebar-menu li {
+    margin: 1.2rem 0;
+    position: relative;
+}
+.sidebar-menu li a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.6rem 1rem 0.6rem 1.5rem;
+    border-radius: 12px 0 0 12px;
+    transition: background 0.2s, color 0.2s, transform 0.15s;
+    position: relative;
+}
+.sidebar-menu li a:hover,
+.sidebar-menu li a.active,
+.sidebar-menu li a:focus {
+    background: #ff00c8;
+    color: #2d3e50;
+    transform: translateX(8px) scale(1.05);
+}
+
+/* Main content margin for sidebar */
+body {
+    margin-left: 220px;
+    background: #f7f7fa;
+}
+
+/* Collapsible sidebar for mobile */
+@media (max-width: 700px) {
+    .sidebar {
+        left: -250px;
+        transition: left 0.3s;
+    }
+    .sidebar.open {
+        left: 0;
+    }
+    .sidebar-toggle {
+        display: block;
+    }
+    body {
+        margin-left: 0;
+    }
+}/* Add this to your style.css */
+.download-cv-btn {
+  display: inline-block;
+  margin-top: 1.2rem;
+  padding: 0.7rem 1.5rem;
+  background: #ff00c8;
+  color: #2d3e50;
+  font-weight: bold;
+  border-radius: 12px;
+  text-decoration: none;
+  font-size: 1.08rem;
+  box-shadow: 0 2px 8px #ffd70033;
+  transition: background 0.2s, color 0.2s, transform 0.15s;
+}
+.download-cv-btn:hover {
+  background: #2d3e50;
+  color: #ff00c8;
+  transform: scale(1.05);
+}
